@@ -127,7 +127,7 @@
 </head>
 <body>
 <header class="nav"><div class="wrap nav-inner">
-  <a class="wordmark" href="#top" aria-label="AITestNova home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#10243a"/><text x="64" y="78" font-family="sans-serif" font-size="36" font-weight="bold" fill="#1fc2c9" text-anchor="middle">AI</text><path d="M30 92 L52 70 L64 82 L92 50" stroke="#f5a623" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="50" r="6" fill="#f5a623"/></svg>AITestNova <small class="live-version">v0.4.6</small></a>
+  <a class="wordmark" href="#top" aria-label="AITestNova home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#10243a"/><text x="64" y="78" font-family="sans-serif" font-size="36" font-weight="bold" fill="#1fc2c9" text-anchor="middle">AI</text><path d="M30 92 L52 70 L64 82 L92 50" stroke="#f5a623" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="50" r="6" fill="#f5a623"/></svg>AITestNova <small class="live-version">v0.4.7</small></a>
   <nav class="links" aria-label="Page"><a href="#features">Features</a><a href="#install">Install</a><a href="#limits">Honest limits</a><a href="#reviews">Reviews</a></nav>
   <a class="btn small nav-cta" href="#get">Get the extension</a>
 </div></header>
@@ -135,7 +135,7 @@
 <div class="wrap" id="top">
   <div class="hero"><div class="hero-3d" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div><div class="hero-grid"><div>
     <div class="hero-logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" rx="24" fill="#10243a"/><text x="64" y="78" font-family="sans-serif" font-size="36" font-weight="bold" fill="#1fc2c9" text-anchor="middle">AI</text><path d="M30 92 L52 70 L64 82 L92 50" stroke="#f5a623" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="50" r="6" fill="#f5a623"/></svg></div>
-    <span class="version-pill"><span class="dot"></span><b class="live-version">Version 0.4.6</b> · Antigravity · MIT License</span>
+    <span class="version-pill"><span class="dot"></span><b class="live-version">Version 0.4.7</b> · Antigravity · MIT License</span>
     <h1>Test Studio for <em>Antigravity</em></h1>
     <p class="lede">Generate <strong>unit tests</strong>, record and replay API calls with mocks, run test suites, check coverage, and see a local dashboard — in Antigravity. Multi-model test generation, stability checks, and CI workflow included.</p>
     <div class="cta-row">
@@ -156,14 +156,14 @@ test(<code>'add handles empty input'</code>, () =&gt; {
     </div>
     <p class="panel-caption">A preview of the panel. <b>Nothing is saved until you save it.</b> Template tests are starting points, not proof.</p>
     <div class="dl-box"><div class="dl-main"><div class="dl-icon">↓</div><div>
-      <div class="dl-number" id="downloads">2,777</div>
+      <div class="dl-number" id="downloads">2,946</div>
       <div class="dl-label">downloads on Open VSX</div>
       <p class="dl-sub">Live count, updates automatically · 0 reviews so far</p>
     </div></div><span class="dl-live">● LIVE</span></div>
   </div></div></div>
 
   <div class="facts">
-    <div class="fact"><b class="live-downloads">2,777 downloads</b><span>on Open VSX, live count above</span></div>
+    <div class="fact"><b class="live-downloads">2,946 downloads</b><span>on Open VSX, live count above</span></div>
     <div class="fact"><b>14 languages</b><span>JavaScript, TypeScript, Python, Java, Go, C, C++, C#, Rust, Ruby, PHP, Kotlin, Swift, Svelte</span></div>
     <div class="fact"><b>Template first</b><span>no model, no key needed</span></div>
     <div class="fact"><b>Local only</b><span>no cloud dashboard, no telemetry</span></div>
@@ -189,8 +189,19 @@ test(<code>'add handles empty input'</code>, () =&gt; {
     <div class="card"><h3>Download count, visible in the extension</h3><p>Antigravity's own extension-details panel has no downloads row, so AITestNova shows its live Open VSX download count at the top of its own sidebar panel, and in its README.</p></div>
   </div></section>
 
+  <section class="block" id="whats-new-047"><div class="section-head">
+    <span class="num">NEW — v0.4.7</span>
+    <h2>Edges, dead tests, slow tests, and instant feedback</h2>
+    <p>Four things that keep a growing suite honest: tests at the exact edges of your validation, a scan for tests of functions that no longer exist, a check for tests that quietly got slow, and watch mode that runs only the affected tests on every save.</p>
+  </div><div class="cards">
+    <div class="card"><h3>Boundary value tests</h3><p>“AITestNova: Generate Boundary Value Tests” reads the bounds from the comparisons in your function — age &lt; 0, score &gt; 100, a range like 1 to 10 — and generates tests at edge−1, edge and edge+1, where off-by-one bugs live. A throwing guard asserts the throw on the invalid side. No comparison in the body means no invented numbers: the command says so plainly.</p></div>
+    <div class="card"><h3>Dead test detection</h3><p>The Health tab scans your test files' imports against the functions that actually exist in your source and names the tests still calling deleted or renamed functions — file, missing function, and the tests using it. Package and standard-library imports are never flagged, and the scan is read-only.</p></div>
+    <div class="card"><h3>Slow test check</h3><p>Per-test durations are read from node:test, Jest, Vitest, Mocha and pytest output and kept as a baseline. A test now running more than twice its baseline and over 500 ms is flagged with both numbers. The first run sets the baseline and says so; the baseline only ever ratchets down, so a slowdown stays flagged until it is fixed.</p></div>
+    <div class="card"><h3>Watch mode</h3><p>Turn watch mode on in the Health tab and every save runs only the tests that change affects — the same mapping as Run Only Affected Tests, debounced, in its own output channel, never two runs at once. Default off; one tap turns it off again.</p></div>
+  </div></section>
+
   <section class="block" id="whats-new-046"><div class="section-head">
-    <span class="num">NEW — v0.4.6</span>
+    <span class="num">v0.4.6</span>
     <h2>Test the change, gate the coverage, share the report</h2>
     <p>Three things that close the loop on a branch: tests generated only for the functions you changed, a CI check that fails when coverage slips below your baseline, and a one-file HTML report you can hand in or demo.</p>
   </div><div class="cards">
@@ -316,7 +327,7 @@ test(<code>'add handles empty input'</code>, () =&gt; {
 
   <section id="get"><div class="cta-panel">
     <h2>Get AITestNova in your sidebar</h2>
-    <p>Version <span class="live-version-num">0.4.6</span> · Antigravity / VS Code engine ^1.85 · MIT License · By NitinKumar Hiremath</p>
+    <p>Version <span class="live-version-num">0.4.7</span> · Antigravity / VS Code engine ^1.85 · MIT License · By NitinKumar Hiremath</p>
     <div class="cta-row">
       <a class="btn" href="https://open-vsx.org/extension/aitestnova/aitestnova">Install on Open VSX</a>
       <a class="btn ghost" href="https://github.com/1nc24cs146-cmyk/AITestNova">View on GitHub</a>
@@ -347,7 +358,7 @@ test(<code>'add handles empty input'</code>, () =&gt; {
   // EMBEDDED_VERSION in sync with the pill. Every download figure on
   // this page carries the live treatment, so no number can go stale
   // and make the page look fake.
-  var EMBEDDED_VERSION = "0.4.6";
+  var EMBEDDED_VERSION = "0.4.7";
   var API_URL = "https://open-vsx.org/api/aitestnova/aitestnova";
   var pills = document.querySelectorAll(".live-version");
   var downloads = document.getElementById("downloads");
